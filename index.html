@@ -1,0 +1,713 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FileSuite — All-in-One File Toolkit by devSin8</title>
+<meta name="description" content="Fast, privacy-first tools for PDFs, images, text, and file conversions. Analyze PDFs, merge documents, and more — made by devSin8.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem("filesuite-theme");
+      document.documentElement.setAttribute("data-theme", saved || "dark");
+    } catch (e) {
+      document.documentElement.setAttribute("data-theme", "dark");
+    }
+  })();
+</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<!-- Site Header / Navigation -->
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a class="brand" href="#top" aria-label="FileSuite Home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <polyline points="14 2 14 8 20 8"/>
+          <line x1="8" y1="13" x2="16" y2="13"/>
+          <line x1="8" y1="17" x2="13" y2="17"/>
+        </svg>
+      </span>
+      <span class="brand-text">File<span>Suite</span></span>
+    </a>
+
+    <nav class="main-nav" aria-label="Tools navigation">
+      <!-- PDF Tools -->
+      <div class="nav-group">
+        <button class="nav-trigger" type="button" aria-expanded="false" aria-haspopup="true">
+          PDF Tools
+          <svg class="chevron" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4 4 4-4"/></svg>
+        </button>
+        <div class="nav-dropdown" role="menu">
+          <div class="dropdown-label">Inspect &amp; Organize</div>
+          <a href="https://pdf-analyzer-eta.vercel.app/" target="_blank" rel="noopener noreferrer" class="dropdown-item" role="menuitem">
+            <span class="item-icon icon-pdf">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            </span>
+            <span class="item-copy">
+              <strong>PDF Analyzer <span class="badge badge-live">Live</span></strong>
+              <small>Audit fonts, DPI, privacy &amp; structure</small>
+            </span>
+          </a>
+          <a href="https://merge-pdf-brown.vercel.app/" target="_blank" rel="noopener noreferrer" class="dropdown-item" role="menuitem">
+            <span class="item-icon icon-pdf">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8"/><rect x="13" y="13" width="8" height="8"/><path d="M11 7h4a2 2 0 0 1 2 2v4"/></svg>
+            </span>
+            <span class="item-copy">
+              <strong>Merge PDF <span class="badge badge-live">Live</span></strong>
+              <small>Combine PDFs &amp; page ranges</small>
+            </span>
+          </a>
+          <a href="#tools-directory" class="dropdown-item" data-tool="Split PDF" role="menuitem">
+            <span class="item-icon icon-pdf">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/><line x1="2" y1="12" x2="22" y2="12" stroke-dasharray="3 3"/></svg>
+            </span>
+            <span class="item-copy">
+              <strong>Split &amp; Extract Pages <span class="badge badge-soon">Soon</span></strong>
+              <small>Separate ranges or save selected pages</small>
+            </span>
+          </a>
+          <a href="#tools-directory" class="dropdown-item" data-tool="Compress PDF" role="menuitem">
+            <span class="item-icon icon-pdf">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14h6v6"/><path d="M20 10h-6V4"/><path d="m14 10 7-7"/><path d="m3 21 7-7"/></svg>
+            </span>
+            <span class="item-copy">
+              <strong>Compress PDF <span class="badge badge-soon">Soon</span></strong>
+              <small>Reduce file size without losing clarity</small>
+            </span>
+          </a>
+          <a href="#tools-directory" class="dropdown-item" data-tool="PDF OCR" role="menuitem">
+            <span class="item-icon icon-pdf">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg>
+            </span>
+            <span class="item-copy">
+              <strong>PDF OCR <span class="badge badge-soon">Soon</span></strong>
+              <small>Make scanned pages searchable</small>
+            </span>
+          </a>
+          <a href="#tools-directory" class="dropdown-item" data-tool="Unlock PDF" role="menuitem">
+            <span class="item-icon icon-pdf">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>
+            </span>
+            <span class="item-copy">
+              <strong>Unlock / Protect PDF <span class="badge badge-soon">Soon</span></strong>
+              <small>Add or remove document passwords</small>
+            </span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Image Tools -->
+      <div class="nav-group">
+        <button class="nav-trigger" type="button" aria-expanded="false" aria-haspopup="true">
+          Image Tools
+          <svg class="chevron" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4 4 4-4"/></svg>
+        </button>
+        <div class="nav-dropdown" role="menu">
+          <div class="dropdown-label">Optimize &amp; Transform</div>
+          <a href="#tools-directory" class="dropdown-item" data-tool="Image Converter" role="menuitem">
+            <span class="item-icon icon-image">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>
+            </span>
+            <span class="item-copy">
+              <strong>Image Converter <span class="badge badge-soon">Soon</span></strong>
+              <small>PNG, JPG, WebP &amp; AVIF conversion</small>
+            </span>
+          </a>
+          <a href="#tools-directory" class="dropdown-item" data-tool="Image Compressor" role="menuitem">
+            <span class="item-icon icon-image">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+            </span>
+            <span class="item-copy">
+              <strong>Image Compressor <span class="badge badge-soon">Soon</span></strong>
+              <small>Shrink images with live quality preview</small>
+            </span>
+          </a>
+          <a href="#tools-directory" class="dropdown-item" data-tool="Resize &amp; Crop" role="menuitem">
+            <span class="item-icon icon-image">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></svg>
+            </span>
+            <span class="item-copy">
+              <strong>Resize &amp; Crop <span class="badge badge-soon">Soon</span></strong>
+              <small>Exact dimensions and aspect ratios</small>
+            </span>
+          </a>
+          <a href="#tools-directory" class="dropdown-item" data-tool="Images to PDF" role="menuitem">
+            <span class="item-icon icon-image">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><circle cx="10" cy="13" r="1.5"/><path d="m18 19-4-4-6 6"/></svg>
+            </span>
+            <span class="item-copy">
+              <strong>Images to PDF <span class="badge badge-soon">Soon</span></strong>
+              <small>Turn photo batches into one PDF</small>
+            </span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Text Tools -->
+      <div class="nav-group">
+        <button class="nav-trigger" type="button" aria-expanded="false" aria-haspopup="true">
+          Text Tools
+          <svg class="chevron" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4 4 4-4"/></svg>
+        </button>
+        <div class="nav-dropdown" role="menu">
+          <div class="dropdown-label">Write &amp; Extract</div>
+          <a href="#tools-directory" class="dropdown-item" data-tool="Extract Text" role="menuitem">
+            <span class="item-icon icon-text">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M4 12h10"/><path d="M4 17h14"/></svg>
+            </span>
+            <span class="item-copy">
+              <strong>Extract Text from PDF <span class="badge badge-soon">Soon</span></strong>
+              <small>Copy clean plain text or Markdown</small>
+            </span>
+          </a>
+          <a href="#tools-directory" class="dropdown-item" data-tool="Word Counter" role="menuitem">
+            <span class="item-icon icon-text">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h10"/><circle cx="19" cy="18" r="2"/></svg>
+            </span>
+            <span class="item-copy">
+              <strong>Word &amp; Readability Counter <span class="badge badge-soon">Soon</span></strong>
+              <small>Words, chars, reading time &amp; score</small>
+            </span>
+          </a>
+          <a href="#tools-directory" class="dropdown-item" data-tool="Text Diff Checker" role="menuitem">
+            <span class="item-icon icon-text">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M3 8h6"/><path d="M3 16h6"/><path d="M15 8h6"/><path d="M15 16h6"/></svg>
+            </span>
+            <span class="item-copy">
+              <strong>Text Diff Checker <span class="badge badge-soon">Soon</span></strong>
+              <small>Compare two drafts line by line</small>
+            </span>
+          </a>
+          <a href="#tools-directory" class="dropdown-item" data-tool="Case Converter" role="menuitem">
+            <span class="item-icon icon-text">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 18 4.5-12L12 18"/><path d="M4.5 14h6"/><path d="M21 18v-6"/><circle cx="17.5" cy="15" r="3"/></svg>
+            </span>
+            <span class="item-copy">
+              <strong>Case &amp; Format Converter <span class="badge badge-soon">Soon</span></strong>
+              <small>UPPER, lower, Title, camel &amp; snake</small>
+            </span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Converters -->
+      <div class="nav-group">
+        <button class="nav-trigger" type="button" aria-expanded="false" aria-haspopup="true">
+          Converters
+          <svg class="chevron" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4 4 4-4"/></svg>
+        </button>
+        <div class="nav-dropdown" role="menu">
+          <div class="dropdown-label">Formats &amp; Data</div>
+          <a href="#tools-directory" class="dropdown-item" data-tool="PDF to Word / TXT" role="menuitem">
+            <span class="item-icon icon-convert">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3 21 7l-4 4"/><path d="M3 7h18"/><path d="m7 21-4-4 4-4"/><path d="M21 17H3"/></svg>
+            </span>
+            <span class="item-copy">
+              <strong>PDF to Word / TXT <span class="badge badge-soon">Soon</span></strong>
+              <small>Export editable document formats</small>
+            </span>
+          </a>
+          <a href="#tools-directory" class="dropdown-item" data-tool="JSON / CSV Converter" role="menuitem">
+            <span class="item-icon icon-convert">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5a2 2 0 0 0 2 2h1"/><path d="M16 3h1a2 2 0 0 1 2 2v5a2 2 0 0 0 2 2 2 2 0 0 0-2 2v5a2 2 0 0 1-2 2h-1"/></svg>
+            </span>
+            <span class="item-copy">
+              <strong>JSON / CSV Formatter <span class="badge badge-soon">Soon</span></strong>
+              <small>Validate, beautify &amp; convert tables</small>
+            </span>
+          </a>
+          <a href="#tools-directory" class="dropdown-item" data-tool="Markdown to HTML" role="menuitem">
+            <span class="item-icon icon-convert">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </span>
+            <span class="item-copy">
+              <strong>Markdown to HTML <span class="badge badge-soon">Soon</span></strong>
+              <small>Convert &amp; preview Markdown docs</small>
+            </span>
+          </a>
+          <a href="#tools-directory" class="dropdown-item" data-tool="Base64 Encoder" role="menuitem">
+            <span class="item-icon icon-convert">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16"/><path d="m7 9 3 3-3 3"/><path d="M13 15h4"/></svg>
+            </span>
+            <span class="item-copy">
+              <strong>Base64 Encoder / Decoder <span class="badge badge-soon">Soon</span></strong>
+              <small>Encode files or text instantly</small>
+            </span>
+          </a>
+        </div>
+      </div>
+
+      <a class="nav-link" href="#tools-directory">All Tools</a>
+    </nav>
+
+    <div class="header-actions">
+      <a class="github-header-btn" href="https://github.com/devSin8" target="_blank" rel="noopener noreferrer" aria-label="devSin8 on GitHub" title="Made by devSin8">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+          <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.92.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.62 1.59.23 2.76.11 3.05.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.35.78 1.05.78 2.12 0 1.53-.01 2.77-.01 3.14 0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+        </svg>
+        <span>devSin8</span>
+      </a>
+      <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle dark mode" title="Toggle theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      </button>
+      <a class="header-cta" href="#live-tools">Open Tools</a>
+      <button id="mobileMenuBtn" class="icon-btn mobile-menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
+        <svg class="icon-menu" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        <svg class="icon-close" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="6" y1="18" x2="18" y2="6"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Drawer -->
+  <div id="mobileDrawer" class="mobile-drawer" hidden>
+    <div class="mobile-drawer-inner">
+      <div class="mobile-section">
+        <div class="mobile-heading">PDF Tools</div>
+        <a href="https://pdf-analyzer-eta.vercel.app/" target="_blank" rel="noopener noreferrer" class="mobile-link">PDF Analyzer <span class="badge badge-live">Live</span></a>
+        <a href="https://merge-pdf-brown.vercel.app/" target="_blank" rel="noopener noreferrer" class="mobile-link">Merge PDF <span class="badge badge-live">Live</span></a>
+        <a href="#tools-directory" class="mobile-link" data-tool="Split PDF">Split &amp; Extract Pages <span class="badge badge-soon">Soon</span></a>
+        <a href="#tools-directory" class="mobile-link" data-tool="Compress PDF">Compress PDF <span class="badge badge-soon">Soon</span></a>
+        <a href="#tools-directory" class="mobile-link" data-tool="PDF OCR">PDF OCR <span class="badge badge-soon">Soon</span></a>
+        <a href="#tools-directory" class="mobile-link" data-tool="Unlock PDF">Unlock / Protect PDF <span class="badge badge-soon">Soon</span></a>
+      </div>
+      <div class="mobile-section">
+        <div class="mobile-heading">Image Tools</div>
+        <a href="#tools-directory" class="mobile-link" data-tool="Image Converter">Image Converter <span class="badge badge-soon">Soon</span></a>
+        <a href="#tools-directory" class="mobile-link" data-tool="Image Compressor">Image Compressor <span class="badge badge-soon">Soon</span></a>
+        <a href="#tools-directory" class="mobile-link" data-tool="Resize &amp; Crop">Resize &amp; Crop <span class="badge badge-soon">Soon</span></a>
+        <a href="#tools-directory" class="mobile-link" data-tool="Images to PDF">Images to PDF <span class="badge badge-soon">Soon</span></a>
+      </div>
+      <div class="mobile-section">
+        <div class="mobile-heading">Text &amp; Converters</div>
+        <a href="#tools-directory" class="mobile-link" data-tool="Extract Text">Extract Text from PDF <span class="badge badge-soon">Soon</span></a>
+        <a href="#tools-directory" class="mobile-link" data-tool="Word Counter">Word &amp; Readability Counter <span class="badge badge-soon">Soon</span></a>
+        <a href="#tools-directory" class="mobile-link" data-tool="Text Diff Checker">Text Diff Checker <span class="badge badge-soon">Soon</span></a>
+        <a href="#tools-directory" class="mobile-link" data-tool="PDF to Word / TXT">PDF to Word / TXT <span class="badge badge-soon">Soon</span></a>
+        <a href="#tools-directory" class="mobile-link" data-tool="JSON / CSV Converter">JSON / CSV Formatter <span class="badge badge-soon">Soon</span></a>
+      </div>
+      <div class="mobile-section">
+        <a href="https://github.com/devSin8" target="_blank" rel="noopener noreferrer" class="mobile-link">Made by devSin8 (GitHub)</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main-content">
+  <div id="top"></div>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-eyebrow">
+        <span class="status-dot" aria-hidden="true"></span>
+        All-in-One File Toolkit · Fast &amp; Privacy-First
+      </div>
+
+      <h1>Every file tool you need,<br>in <em>one private workspace</em></h1>
+      <p class="hero-subtitle">Analyze, merge, extract, and convert PDFs, images, text, and everyday files with a clean, fast, no-sign-up toolkit.</p>
+
+      <div class="hero-actions">
+        <a href="#live-tools" class="button button-primary">
+          Launch Live Tools
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+        <a href="#tools-directory" class="button button-secondary">Browse All Tools</a>
+      </div>
+
+      <div class="creator-pill-wrap">
+        <a class="creator-pill" href="https://github.com/devSin8" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+            <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.92.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.62 1.59.23 2.76.11 3.05.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.35.78 1.05.78 2.12 0 1.53-.01 2.77-.01 3.14 0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+          </svg>
+          Made by <strong>devSin8</strong>
+        </a>
+      </div>
+
+      <div class="kpi-grid home-kpis" aria-label="FileSuite stats">
+        <div class="kpi-card">
+          <span class="kpi-label">Live Now</span>
+          <span class="kpi-value is-green">2 Tools</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">On Roadmap</span>
+          <span class="kpi-value is-blue">15+ Planned</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Sign-Up</span>
+          <span class="kpi-value">None</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Access</span>
+          <span class="kpi-value">100% Free</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Tools Spotlight -->
+  <section class="section" id="live-tools">
+    <div class="container">
+      <div class="section-heading">
+        <span class="section-kicker">Ready to Use</span>
+        <h2>Live tools <em>available right now</em></h2>
+        <p>Start using FileSuite today. Both tools are live now and share the same sharp, distraction-free interface.</p>
+      </div>
+
+      <div class="spotlight-grid">
+        <!-- PDF Analyzer -->
+        <article class="spotlight-card">
+          <div class="spotlight-top">
+            <span class="item-icon icon-pdf icon-lg">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            </span>
+            <div class="spotlight-badges">
+              <span class="badge badge-live">Live</span>
+              <span class="badge badge-tech">Browser</span>
+            </div>
+          </div>
+          <h3>PDF Analyzer</h3>
+          <p class="spotlight-desc">Inspect any PDF before you send, share, or print it — completely client-side with instant findings and downloadable reports.</p>
+          <ul class="spotlight-list">
+            <li>Checks unembedded fonts, effective image DPI, and file size breakdown</li>
+            <li>Flags author metadata, comments, attachments, scripts, and earlier versions</li>
+            <li>Word count, scripts, readability score, and HTML / JSON / CSV / TXT exports</li>
+          </ul>
+          <div class="spotlight-footer">
+            <a href="https://pdf-analyzer-eta.vercel.app/" target="_blank" rel="noopener noreferrer" class="button button-primary">
+              Open PDF Analyzer
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+            <span class="run-hint">100% client-side in browser</span>
+          </div>
+        </article>
+
+        <!-- Merge PDF -->
+        <article class="spotlight-card">
+          <div class="spotlight-top">
+            <span class="item-icon icon-pdf icon-lg">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8"/><rect x="13" y="13" width="8" height="8"/><path d="M11 7h4a2 2 0 0 1 2 2v4"/></svg>
+            </span>
+            <div class="spotlight-badges">
+              <span class="badge badge-live">Live</span>
+              <span class="badge badge-tech">Go + pdfcpu</span>
+            </div>
+          </div>
+          <h3>Merge PDF</h3>
+          <p class="spotlight-desc">Combine multiple PDFs in custom order with live per-file page-range selection and optional blank divider pages.</p>
+          <ul class="spotlight-list">
+            <li>Drag-and-drop queue reordering plus up/down and remove controls</li>
+            <li>Flexible page ranges (<code>1-3, 5</code>, <code>odd</code>, <code>even</code>, <code>last</code>) with live counts</li>
+            <li>Pure Go backend with ephemeral temp files cleaned up right after merging</li>
+          </ul>
+          <div class="spotlight-footer">
+            <a href="https://merge-pdf-brown.vercel.app/" target="_blank" rel="noopener noreferrer" class="button button-primary">
+              Open Merge PDF
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+            <span class="run-hint">Live on Vercel · Go + pdfcpu</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why FileSuite -->
+  <section class="section section-muted">
+    <div class="container">
+      <div class="section-heading">
+        <span class="section-kicker">Principles</span>
+        <h2>Built for <em>speed and privacy</em></h2>
+        <p>Simple, honest utilities designed to feel like part of one cohesive toolkit.</p>
+      </div>
+      <div class="steps">
+        <div class="principle-card">
+          <div class="step-num">01</div>
+          <h3>Private by design</h3>
+          <p>No accounts, no trackers, and no file storage. Browser tools stay 100% on your device, and Go-backed tools clean up temporary files immediately after processing.</p>
+        </div>
+        <div class="principle-card">
+          <div class="step-num">02</div>
+          <h3>One consistent interface</h3>
+          <p>Every utility shares the same clean typography, sharp geometry, keyboard-accessible menus, and persistent dark/light theme preference.</p>
+        </div>
+        <div class="principle-card">
+          <div class="step-num">03</div>
+          <h3>Actively expanding</h3>
+          <p>New tools across PDF, image, text, and format conversion are continuously added — follow development on <a class="inline-link" href="https://github.com/devSin8" target="_blank" rel="noopener noreferrer">github.com/devSin8</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- All-in-One Tools Directory -->
+  <section class="section" id="tools-directory">
+    <div class="container">
+      <div class="section-heading">
+        <span class="section-kicker">FileSuite Directory</span>
+        <h2>All tools, <em>live &amp; upcoming</em></h2>
+        <p>Filter by category or search for the task you need. Live tools open immediately; upcoming tools are on the roadmap.</p>
+      </div>
+
+      <div class="directory-controls">
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" id="toolSearch" class="search-input" placeholder="Search tools (e.g., merge, OCR, compress, JSON)…" aria-label="Search tools">
+        </div>
+        <div class="filter-tabs" role="tablist" aria-label="Filter tools by category">
+          <button class="filter-tab is-active" type="button" role="tab" aria-selected="true" data-filter="all">All Tools</button>
+          <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="pdf">PDF</button>
+          <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="image">Image</button>
+          <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="text">Text</button>
+          <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="convert">Converters</button>
+        </div>
+      </div>
+
+      <div class="tools-grid" id="toolsGrid">
+        <a href="https://pdf-analyzer-eta.vercel.app/" target="_blank" rel="noopener noreferrer" class="tool-card is-live" data-category="pdf">
+          <div class="tool-card-top">
+            <span class="item-icon icon-pdf"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
+            <span class="badge badge-live">Live</span>
+          </div>
+          <h3>PDF Analyzer</h3>
+          <p>Inspect fonts, image DPI, hidden layers, attachments, scripts, and readability.</p>
+        </a>
+
+        <a href="https://merge-pdf-brown.vercel.app/" target="_blank" rel="noopener noreferrer" class="tool-card is-live" data-category="pdf">
+          <div class="tool-card-top">
+            <span class="item-icon icon-pdf"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8"/><rect x="13" y="13" width="8" height="8"/><path d="M11 7h4a2 2 0 0 1 2 2v4"/></svg></span>
+            <span class="badge badge-live">Live</span>
+          </div>
+          <h3>Merge PDF</h3>
+          <p>Combine multiple PDFs in custom order with page ranges and blank divider pages.</p>
+        </a>
+
+        <a href="#tools-directory" class="tool-card" data-category="pdf" data-tool="Split PDF">
+          <div class="tool-card-top">
+            <span class="item-icon icon-pdf"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/><line x1="2" y1="12" x2="22" y2="12" stroke-dasharray="3 3"/></svg></span>
+            <span class="badge badge-soon">Soon</span>
+          </div>
+          <h3>Split &amp; Extract Pages</h3>
+          <p>Extract specific pages or split large PDFs into separate files.</p>
+        </a>
+
+        <a href="#tools-directory" class="tool-card" data-category="pdf" data-tool="Compress PDF">
+          <div class="tool-card-top">
+            <span class="item-icon icon-pdf"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14h6v6"/><path d="M20 10h-6V4"/><path d="m14 10 7-7"/><path d="m3 21 7-7"/></svg></span>
+            <span class="badge badge-soon">Soon</span>
+          </div>
+          <h3>Compress PDF</h3>
+          <p>Shrink heavy PDFs for email and web sharing while preserving readability.</p>
+        </a>
+
+        <a href="#tools-directory" class="tool-card" data-category="pdf" data-tool="PDF OCR">
+          <div class="tool-card-top">
+            <span class="item-icon icon-pdf"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg></span>
+            <span class="badge badge-soon">Soon</span>
+          </div>
+          <h3>PDF OCR</h3>
+          <p>Recognize text inside scanned pages so they become searchable and selectable.</p>
+        </a>
+
+        <a href="#tools-directory" class="tool-card" data-category="pdf" data-tool="Unlock PDF">
+          <div class="tool-card-top">
+            <span class="item-icon icon-pdf"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg></span>
+            <span class="badge badge-soon">Soon</span>
+          </div>
+          <h3>Unlock / Protect PDF</h3>
+          <p>Add password encryption or unlock documents you own.</p>
+        </a>
+
+        <a href="#tools-directory" class="tool-card" data-category="image" data-tool="Image Converter">
+          <div class="tool-card-top">
+            <span class="item-icon icon-image"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg></span>
+            <span class="badge badge-soon">Soon</span>
+          </div>
+          <h3>Image Converter</h3>
+          <p>Batch-convert between PNG, JPG, WebP, and AVIF right in your browser.</p>
+        </a>
+
+        <a href="#tools-directory" class="tool-card" data-category="image" data-tool="Image Compressor">
+          <div class="tool-card-top">
+            <span class="item-icon icon-image"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></span>
+            <span class="badge badge-soon">Soon</span>
+          </div>
+          <h3>Image Compressor</h3>
+          <p>Optimize image sizes with instant before-and-after quality comparison.</p>
+        </a>
+
+        <a href="#tools-directory" class="tool-card" data-category="image" data-tool="Resize &amp; Crop">
+          <div class="tool-card-top">
+            <span class="item-icon icon-image"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></svg></span>
+            <span class="badge badge-soon">Soon</span>
+          </div>
+          <h3>Resize &amp; Crop</h3>
+          <p>Adjust exact pixel dimensions, aspect ratios, and presets effortlessly.</p>
+        </a>
+
+        <a href="#tools-directory" class="tool-card" data-category="image" data-tool="Images to PDF">
+          <div class="tool-card-top">
+            <span class="item-icon icon-image"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><circle cx="10" cy="13" r="1.5"/><path d="m18 19-4-4-6 6"/></svg></span>
+            <span class="badge badge-soon">Soon</span>
+          </div>
+          <h3>Images to PDF</h3>
+          <p>Combine screenshots or scanned photos into a clean, print-ready PDF.</p>
+        </a>
+
+        <a href="#tools-directory" class="tool-card" data-category="text" data-tool="Extract Text">
+          <div class="tool-card-top">
+            <span class="item-icon icon-text"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M4 12h10"/><path d="M4 17h14"/></svg></span>
+            <span class="badge badge-soon">Soon</span>
+          </div>
+          <h3>Extract Text from PDF</h3>
+          <p>Pull clean plain text or structured Markdown out of any digital PDF.</p>
+        </a>
+
+        <a href="#tools-directory" class="tool-card" data-category="text" data-tool="Word Counter">
+          <div class="tool-card-top">
+            <span class="item-icon icon-text"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h10"/><circle cx="19" cy="18" r="2"/></svg></span>
+            <span class="badge badge-soon">Soon</span>
+          </div>
+          <h3>Word &amp; Readability Counter</h3>
+          <p>Track words, characters, sentence length, reading time, and top terms.</p>
+        </a>
+
+        <a href="#tools-directory" class="tool-card" data-category="text" data-tool="Text Diff Checker">
+          <div class="tool-card-top">
+            <span class="item-icon icon-text"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M3 8h6"/><path d="M3 16h6"/><path d="M15 8h6"/><path d="M15 16h6"/></svg></span>
+            <span class="badge badge-soon">Soon</span>
+          </div>
+          <h3>Text Diff Checker</h3>
+          <p>Compare two documents or text snippets side by side and highlight changes.</p>
+        </a>
+
+        <a href="#tools-directory" class="tool-card" data-category="text" data-tool="Case Converter">
+          <div class="tool-card-top">
+            <span class="item-icon icon-text"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 18 4.5-12L12 18"/><path d="M4.5 14h6"/><path d="M21 18v-6"/><circle cx="17.5" cy="15" r="3"/></svg></span>
+            <span class="badge badge-soon">Soon</span>
+          </div>
+          <h3>Case &amp; Format Converter</h3>
+          <p>Convert text between UPPER, lower, Title, camelCase, and snake_case.</p>
+        </a>
+
+        <a href="#tools-directory" class="tool-card" data-category="convert" data-tool="PDF to Word / TXT">
+          <div class="tool-card-top">
+            <span class="item-icon icon-convert"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3 21 7l-4 4"/><path d="M3 7h18"/><path d="m7 21-4-4 4-4"/><path d="M21 17H3"/></svg></span>
+            <span class="badge badge-soon">Soon</span>
+          </div>
+          <h3>PDF to Word / TXT</h3>
+          <p>Convert PDF documents into editable text formats with clean spacing.</p>
+        </a>
+
+        <a href="#tools-directory" class="tool-card" data-category="convert" data-tool="JSON / CSV Converter">
+          <div class="tool-card-top">
+            <span class="item-icon icon-convert"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5a2 2 0 0 0 2 2h1"/><path d="M16 3h1a2 2 0 0 1 2 2v5a2 2 0 0 0 2 2 2 2 0 0 0-2 2v5a2 2 0 0 1-2 2h-1"/></svg></span>
+            <span class="badge badge-soon">Soon</span>
+          </div>
+          <h3>JSON / CSV Formatter</h3>
+          <p>Validate, format, and convert structured data files between JSON and CSV.</p>
+        </a>
+
+        <a href="#tools-directory" class="tool-card" data-category="convert" data-tool="Markdown to HTML">
+          <div class="tool-card-top">
+            <span class="item-icon icon-convert"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
+            <span class="badge badge-soon">Soon</span>
+          </div>
+          <h3>Markdown to HTML</h3>
+          <p>Turn Markdown notes into styled, copy-ready HTML output instantly.</p>
+        </a>
+
+        <a href="#tools-directory" class="tool-card" data-category="convert" data-tool="Base64 Encoder">
+          <div class="tool-card-top">
+            <span class="item-icon icon-convert"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16"/><path d="m7 9 3 3-3 3"/><path d="M13 15h4"/></svg></span>
+            <span class="badge badge-soon">Soon</span>
+          </div>
+          <h3>Base64 Encoder / Decoder</h3>
+          <p>Encode or decode text and small files into Base64 strings instantly.</p>
+        </a>
+      </div>
+
+      <p id="searchEmpty" class="search-empty" hidden>No tools matched your search. Try another keyword or switch category.</p>
+    </div>
+  </section>
+</main>
+
+<!-- Footer -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#top">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="8" y1="13" x2="16" y2="13"/>
+              <line x1="8" y1="17" x2="13" y2="17"/>
+            </svg>
+          </span>
+          <span class="brand-text">File<span>Suite</span></span>
+        </a>
+        <p>Fast, privacy-first utilities for PDFs, images, text, and everyday file conversions. Built for simplicity with zero sign-up required.</p>
+      </div>
+
+      <div>
+        <h4>PDF Tools</h4>
+        <ul>
+          <li><a href="https://pdf-analyzer-eta.vercel.app/" target="_blank" rel="noopener noreferrer">PDF Analyzer</a></li>
+          <li><a href="https://merge-pdf-brown.vercel.app/" target="_blank" rel="noopener noreferrer">Merge PDF</a></li>
+          <li><a href="#tools-directory" data-tool="Split PDF">Split &amp; Extract</a></li>
+          <li><a href="#tools-directory" data-tool="Compress PDF">Compress PDF</a></li>
+          <li><a href="#tools-directory" data-tool="PDF OCR">PDF OCR</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Image Tools</h4>
+        <ul>
+          <li><a href="#tools-directory" data-tool="Image Converter">Image Converter</a></li>
+          <li><a href="#tools-directory" data-tool="Image Compressor">Image Compressor</a></li>
+          <li><a href="#tools-directory" data-tool="Resize &amp; Crop">Resize &amp; Crop</a></li>
+          <li><a href="#tools-directory" data-tool="Images to PDF">Images to PDF</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Text &amp; Convert</h4>
+        <ul>
+          <li><a href="#tools-directory" data-tool="Extract Text">Extract Text</a></li>
+          <li><a href="#tools-directory" data-tool="Word Counter">Word Counter</a></li>
+          <li><a href="#tools-directory" data-tool="Text Diff Checker">Diff Checker</a></li>
+          <li><a href="#tools-directory" data-tool="JSON / CSV Converter">JSON / CSV</a></li>
+          <li><a href="#tools-directory" data-tool="Markdown to HTML">Markdown to HTML</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 FileSuite · Free, fast &amp; privacy-first tools.</span>
+      <a class="author-link" href="https://github.com/devSin8" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
+          <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.92.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.62 1.59.23 2.76.11 3.05.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.35.78 1.05.78 2.12 0 1.53-.01 2.77-.01 3.14 0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+        </svg>
+        Made by <strong>devSin8</strong>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<!-- Toast notification -->
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="script.js"></script>
+</body>
+</html>
